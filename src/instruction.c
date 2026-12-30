@@ -37,5 +37,20 @@ bool inst_add(VM *vm, unsigned int operand) {
 	vm->pc++;
 
 	return false;
-
 }
+
+
+
+bool inst_sub(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+
+	if (VM_sub(vm, src, dest)) return true;
+
+	vm->pc++;
+
+	return false;
+}
+
+
+

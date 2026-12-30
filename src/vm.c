@@ -98,6 +98,15 @@ bool VM_add(VM *vm, size_t src_ind, size_t dest_ind) {
 		return true;
 	}
 
+	vm->registers[dest_ind] = vm->registers[dest_ind] + vm->registers[src_ind];
+	return false;
+}
+
+bool VM_sub(VM *vm, size_t src_ind, size_t dest_ind) {
+	if (src_ind >= vm->registers_size || dest_ind >= vm->registers_size) {
+		return true;
+	}
+
 	vm->registers[dest_ind] = vm->registers[dest_ind] - vm->registers[src_ind];
 	return false;
 }

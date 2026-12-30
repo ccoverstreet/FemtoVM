@@ -9,6 +9,7 @@ int main() {
 		inst_ldr,
 		inst_mov,
 		inst_add,
+		inst_sub,
 	};
 
 	unsigned int test_prog[16] = {
@@ -24,6 +25,9 @@ int main() {
 		0x0200000a,
 		0x0200000e,
 		0x03002000,
+		0x03002000,
+		0x03002000,
+		0x04002000,
 	};
 
 

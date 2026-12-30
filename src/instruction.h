@@ -6,6 +6,10 @@
 bool inst_noop(VM *vm, unsigned int operand);
 bool inst_ldr(VM *vm, unsigned int operand);
 bool inst_mov(VM *vm, unsigned int operand);
+bool inst_add(VM *vm, unsigned int operand); 
+bool inst_sub(VM *vm, unsigned int operand); 
+
+
 bool inst_push(VM *vm, unsigned int operand);
 bool inst_pop(VM *vm, unsigned int operand);
 bool inst_call(VM *vm, unsigned int operand);
@@ -13,4 +17,3 @@ bool inst_jr(VM *vm, unsigned int operand);
 bool inst_ja(VM *vm, unsigned int operand);
 bool inst_jnz(VM *vm, unsigned int operand); // Jump not zero
 bool inst_jlt(VM *vm, unsigned int operand); // Jump less than
-bool inst_add(VM *vm, unsigned int operand); // 
