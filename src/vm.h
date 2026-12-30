@@ -41,6 +41,8 @@ void VM_print_registers(VM *vm);
 bool VM_load_register(VM *vm, size_t address); // Address is where in the program the value is stored
 bool VM_mov(VM *vm, size_t src_ind, size_t dest_ind);
 
+bool VM_add(VM *vm, size_t src_ind, size_t dest_ind);
+
 
 
 

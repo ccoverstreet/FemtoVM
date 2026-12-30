@@ -20,10 +20,22 @@ bool inst_mov(VM *vm, unsigned int operand) {
 	size_t src = (operand & 0x00fff000) >> 12;
 	size_t dest = (operand & 0x00000fff);
 
-	printf("%d -> %d\n", src, dest);
-	VM_mov(vm, src, dest);
+	if (VM_mov(vm, src, dest)) return true;
 
 	vm->pc++;
 		
 	return false;
+}
+
+bool inst_add(VM *vm, unsigned int operand) {
+	// src is first and is added to  dest
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+
+	if (VM_add(vm, src, dest)) return true;
+
+	vm->pc++;
+
+	return false;
+
 }

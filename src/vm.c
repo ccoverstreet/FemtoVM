@@ -48,18 +48,18 @@ bool VM_execute(VM *vm) {
 	unsigned int operand = (val & 0x00ffffff);
 
 
-	printf("%x: %x\n", inst, operand);
+	printf("\n%x: %x\n\n", inst, operand);
 
 	bool ret = vm->itable[inst](vm, operand);
 
-	return false;
+	return ret;
 }
 
 bool VM_run_program(VM *vm) {
 	while (vm->pc < vm->program_size) {
 		VM_print_registers(vm);
 		if (VM_execute(vm)) {
-			printf("Error while executing");
+			printf("Error while executing\n");
 			break;
 		}
 	}
@@ -85,10 +85,19 @@ bool VM_load_register(VM *vm, size_t address) {
 }
 
 bool VM_mov(VM *vm, size_t src_ind, size_t dest_ind) {
-	if (src_ind >= 16 || dest_ind >= 16) {
+	if (src_ind >= vm->registers_size || dest_ind >= vm->registers_size) {
 		return true;
 	}
 
 	vm->registers[dest_ind] = vm->registers[src_ind];
+	return false;
+}
+
+bool VM_add(VM *vm, size_t src_ind, size_t dest_ind) {
+	if (src_ind >= vm->registers_size || dest_ind >= vm->registers_size) {
+		return true;
+	}
+
+	vm->registers[dest_ind] = vm->registers[dest_ind] - vm->registers[src_ind];
 	return false;
 }

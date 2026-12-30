@@ -8,11 +8,22 @@ int main() {
 		inst_noop,
 		inst_ldr,
 		inst_mov,
+		inst_add,
 	};
 
 	unsigned int test_prog[16] = {
 		0x01000001,
 		0x02000002,
+		0x02000003,
+		0x02000004,
+		0x02000005,
+		0x02000006,
+		0x02000007,
+		0x02000008,
+		0x02000009,
+		0x0200000a,
+		0x0200000e,
+		0x03002000,
 	};
 
 
@@ -23,7 +34,6 @@ int main() {
 	VM_load_program(&vm, test_prog, 16);
 	VM_run_program(&vm);
 
-	//printf("%d\n", vm.pc);
 
 	return 0;
 }
