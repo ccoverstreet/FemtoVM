@@ -36,22 +36,22 @@ Structure
 - Defined in C file
 
 ```C
-    #include <stdio.h>
-    #include <unistd.h>
+#include <stdio.h>
+#include <unistd.h>
 
-    #include "./vm.h"
-    #include "./instruction.h"
-    #include "./stack.h"
+#include "./vm.h"
+#include "./instruction.h"
+#include "./stack.h"
 
-    bool proc_sleep(VM *vm) {
+bool proc_sleep(VM *vm) {
 	unsigned int val = Stack_pop(&vm->stack);
 	printf("SLEEP for %d!\n", val);
 	sleep(val);
 
 	return false;
-    }
+}
 
-    int main() {
+int main() {
 	bool (*itable[16])(VM *vm, unsigned int operand) = {
 	inst_noop, // 0x00
 	inst_ldr,  // 0x01
