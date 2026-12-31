@@ -28,7 +28,37 @@ Structure
         - Array = [1, 2, 3, 4]
         - Push 4, Push 3, Push 2, Push 1, Push 4 (length of array)
         - The consuming function would pop the first value to see the length of the array and then can allocate the proper memory and pop the rest of the array values before pushing the output back onto the stack.
-        - Array procedure libraries would basically just speak through the stack to each other with little excursions in the VM's native instructions for branch handling/argument setup.
+        - Array procedure libraries would basically speak through the stack to each other with little excursions in the VM's native instructions for branch handling/argument setup.
+- How do we handle compilation with these procedures?
+    - Do procedures need to have written contracts describing their stack expectations?
+    - Simple procedures that just perform a distinct action separate from the VM are simple to compile down since they would become a single call instruction
+    - Array library example
+        - Procedures
+            - Array_mult
+            - Array_print
+            - Stack format is reverse array order + array size
+                - For mult there is an additional multiplier [arr, size, mult]
+        - Program would populate the stack with the array data
+        - Array mult is called and then repopulates the stack with the updated array values
+        - Array print takes these values and them prints them to some display
+        - In the scripting language
+            ```
+                arr = [1, 2, 3] // would likely just
+                arr_2 = arr_mult(arr, 3) // Multiply by 3
+                arr_print(arr_2)
+            ```
+        - Would compile down to 
+            ```
+                LDR everything from program onto the stack (LDR + push)
+                PUSH arr size onto stack
+                CALL arr_mult procedure on current state
+                CALL arr_print procedure on current state
+            ```
+        - How do we know what to compile down to?
+            - Each program would have to define it's own procedure table + provide the mapping
+        - How do we know whether to use the stack or just use registers?
+            - Maybe basic types prefer registers and complex types + anything that is used in a procedure use stack
+- Haven't even considered strings yet. Maybe just hardcoded strings in the data section
 
 
 ## Example Setup, Program, and Usage
