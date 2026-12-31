@@ -1,5 +1,5 @@
 driver: src/*
-	$(CXX) src/*.c -o driver
+	$(CC) src/*.c -o driver
 
 run: driver
 	./driver

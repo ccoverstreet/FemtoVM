@@ -66,13 +66,32 @@ bool inst_cmp(VM *vm, unsigned int operand) {
 }
 
 bool inst_jmp(VM *vm, unsigned int operand) {
-	vm->pc++;
+	int jmp = (short)(operand & 0x0000ffff);
+	size_t pc = vm->pc;
+	if (pc + jmp >= vm->program_size
+			|| pc + jmp < 0) return true;
+
+	vm->pc = vm->pc + jmp;
+
 
 	return false;
 }
 
 bool inst_jmpc(VM *vm, unsigned int operand) {
-	vm->pc++;
+	int jmp = (short)(operand & 0x0000ffff);
+	size_t pc = vm->pc;
+
+	// If cmp flag is not raised
+	if (!vm->registers[0]) {
+		vm->pc++;
+		return false;
+	}
+
+	if (pc + jmp >= vm->program_size
+			|| pc + jmp < 0) return true;
+
+	vm->pc = vm->pc + jmp;
+
 
 	return false;
 }
@@ -87,6 +106,7 @@ bool inst_push(VM *vm, unsigned int operand) {
 
 bool inst_pop(VM *vm, unsigned int operand) {
 	if (VM_pop(vm, operand)) return true;
+
 	vm->pc++;
 
 	return false;

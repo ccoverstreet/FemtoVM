@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 VM VM_new(size_t stack_size) {
-	VM v = VM{};
+	VM v;
 
 	Stack s = Stack_new(stack_size);
 
