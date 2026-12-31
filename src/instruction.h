@@ -8,11 +8,14 @@ bool inst_ldr(VM *vm, unsigned int operand);
 bool inst_mov(VM *vm, unsigned int operand);
 bool inst_add(VM *vm, unsigned int operand); 
 bool inst_sub(VM *vm, unsigned int operand); 
-
-
+bool inst_cmp(VM *vm, unsigned int operand);
+bool inst_jmp(VM *vm, unsigned int operand);
+bool inst_jmpc(VM *vm, unsigned int operand);
 bool inst_push(VM *vm, unsigned int operand);
 bool inst_pop(VM *vm, unsigned int operand);
 bool inst_call(VM *vm, unsigned int operand);
+
+
 bool inst_jr(VM *vm, unsigned int operand);
 bool inst_ja(VM *vm, unsigned int operand);
 bool inst_jnz(VM *vm, unsigned int operand); // Jump not zero

@@ -40,7 +40,6 @@ bool inst_add(VM *vm, unsigned int operand) {
 }
 
 
-
 bool inst_sub(VM *vm, unsigned int operand) {
 	size_t src = (operand & 0x00fff000) >> 12;
 	size_t dest = (operand & 0x00000fff);
@@ -52,5 +51,55 @@ bool inst_sub(VM *vm, unsigned int operand) {
 	return false;
 }
 
+// Compares the value in two registers and places
+// either a 0 if the src value is greater than destination 
+// or a one otherwise if >=
+bool inst_cmp(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+
+	if (VM_cmp(vm, src, dest)) return true;
+
+	vm->pc++;
+
+	return false;
+}
+
+bool inst_jmp(VM *vm, unsigned int operand) {
+	vm->pc++;
+
+	return false;
+}
+
+bool inst_jmpc(VM *vm, unsigned int operand) {
+	vm->pc++;
+
+	return false;
+}
+
+bool inst_push(VM *vm, unsigned int operand) {
+	if (VM_push(vm, operand)) return true;
+
+	vm->pc++;
+
+	return false;
+}
+
+bool inst_pop(VM *vm, unsigned int operand) {
+	if (VM_pop(vm, operand)) return true;
+	vm->pc++;
+
+	return false;
+}
+
+bool inst_call(VM *vm, unsigned int operand) {
+	if (operand >= vm->procedures_size) return true;
+
+	if (vm->procedures[operand](vm)) return true;
+
+	vm->pc++;
+
+	return false;
+}
 
 
