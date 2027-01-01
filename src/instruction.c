@@ -122,4 +122,53 @@ bool inst_call(VM *vm, unsigned int operand) {
 	return false;
 }
 
+bool inst_itof(VM *vm, unsigned int operand) {
 
+}
+
+bool inst_addf(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+	
+	float s = vm->registers[src];
+	float d = vm->registers[dest];
+
+	vm->registers[dest] = d + s;
+	return false;
+}
+
+bool inst_subf(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+	
+	float s = vm->registers[src];
+	float d = vm->registers[dest];
+
+	vm->registers[dest] = d - s;
+	return false;
+}
+
+bool inst_multf(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+	
+	float s = vm->registers[src];
+	float d = vm->registers[dest];
+
+	vm->registers[dest] = d * s;
+	return false;
+}
+
+bool inst_divf(VM *vm, unsigned int operand) {
+	size_t src = (operand & 0x00fff000) >> 12;
+	size_t dest = (operand & 0x00000fff);
+
+	
+	float s = vm->registers[src];
+	float d = vm->registers[dest];
+
+	if (s == 0.0) return true;
+
+	vm->registers[dest] = d / s;
+	return false;
+}

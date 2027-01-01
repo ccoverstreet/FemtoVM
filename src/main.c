@@ -18,14 +18,23 @@ int main() {
 		inst_noop, // 0x00
 		inst_ldr,  // 0x01
 		inst_mov,  // 0x02
+
 		inst_add,  // 0x03
 		inst_sub,  // 0x04
+
 		inst_cmp,  // 0x05
 		inst_jmp,  // 0x06
 		inst_jmpc, // 0x07
+
 		inst_push, // 0x08
 		inst_pop,  // 0x09
 		inst_call, // 0x0a
+
+		inst_itof, // 0x0b
+		inst_addf, // 0x0c
+		inst_subf, // 0x0d
+		inst_multf,// 0x0e
+		inst_divf, // 0x0f
 	};
 
 	bool (*procedures[8])(VM *vm) = {
