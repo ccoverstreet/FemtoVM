@@ -14,4 +14,4 @@ struct Stack {
 Stack Stack_new(size_t size);
 int Stack_delete(Stack *s);
 int Stack_push(Stack *s, uint32_t val);
-uint32_t Stack_pop(Stack *s);
+int Stack_pop(Stack *s, uint32_t *dest);

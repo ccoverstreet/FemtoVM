@@ -25,14 +25,16 @@ int Stack_push(Stack *s, uint32_t val) {
 	return false;
 }
 
-uint32_t Stack_pop(Stack *s) {
+int Stack_pop(Stack *s, uint32_t *dest) {
 	// Check if still room
-	if (s->cur_ind == -1) return -1;
+	if (s->cur_ind == -1) return 1;
 
 	uint32_t val = s->stack[s->cur_ind];
 	s->stack[s->cur_ind] = 0;
 
 	s->cur_ind--;
 
-	return val;
+	*dest = val;
+
+	return 0;
 }

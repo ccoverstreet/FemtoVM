@@ -1,5 +1,10 @@
 # FemtoVM
 
+Update:
+Switching to a stack+ram approach. The register design is more compact in terms of execution, but is a bit harder to use as a target. Since I want to use the stack anyways to integrate external procedure calls, this seems like the better approach
+
+---
+
 FemtoVM hopefully will be an extremely lightweight virtual machine (32-bit) that can be extended with registered procedures. It is loosely based on CPU designs, but has a very stripped down instruction set (currently about 10). One of these instructions is the `call` instruction which calls a user defined procedure function from a lookup table. These functions can do anything from arithmetic using the VMs stack to interact with other instructions in the program, run hardware related functions (ex. sleep), or anything you can come up with. As long as the function is defined in the lookup table, call will be able to pass execution to the function. The convention for passing arguments to these procedures is to push all arguments onto the stack prior to call.
 
 The goal is to have a lightweight VM running on something like an Arduino that takes up very little space and has comparably small program sizes. If an embedded device exposes all functionality to the VM, the operation of the device can be fully controlled by a program run by the VM. I may need to add some form of heap to the VM if I want to work with arrays since pushing/popping many values quickly consumes stack space and is less nice to work with in procedures. A simple heap could be a linked list of pointers to memory allocated by malloc/calloc or a large array with a lookup table for data pointers.

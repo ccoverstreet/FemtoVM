@@ -13,7 +13,7 @@ struct FemtoVM {
 	size_t ram_size;
 	uint32_t *prog;
 	size_t prog_size;
-		
+
 	size_t pc;
 };
 
@@ -53,19 +53,56 @@ int FemtoVM_push(FemtoVM *vm) {
 	return 0;
 }
 
-int FemtoVM_pop(FemtoVM *vm) {
-	Stack_pop(&vm->stack);
+int FemtoVM_pop(FemtoVM *vm, uint32_t *dest) {
+	uint32_t val;
+	if (Stack_pop(&vm->stack, &val)) return 1;
+
+	*dest = val;
 
 	vm->pc++;
 
 	return 0;
 }
-	
+
+int FemtoVM_load(FemtoVM *vm) {
+	uint32_t addr;
+	if (Stack_pop(&vm->stack, &addr)) return 1;
+
+	if (addr >= vm->ram_size) return 1;
+
+	uint32_t val = vm->ram[addr];
+
+	if (Stack_push(&vm->stack, val)) return 2;
+
+	vm->pc++;
+	return 0;
+}
+
+int FemtoVM_store(FemtoVM *vm) {
+	uint32_t addr, val;
+	if (Stack_pop(&vm->stack, &val)) return 1;
+	if (Stack_pop(&vm->stack, &addr)) return 2;
+
+	if (addr >= vm->ram_size) return 3;
+	vm->ram[addr] = val;
+
+	vm->pc++;
+
+	return 0;
+}
+
 
 void FemtoVM_print_stack(FemtoVM *vm) {
 	printf("Stack:\n");
 	for (int i = 0; i < vm->stack_size; i++) {
 		printf("%d: %x\n", i, vm->stack.stack[i]);
+	}
+}
+
+void FemtoVM_print_ram(FemtoVM *vm) {
+	printf("RAM:\n");
+	for (int i = 0; i < vm->ram_size; i++) {
+		printf("%d: %x\n", i, vm->ram[i]);
 	}
 }
 
@@ -78,17 +115,27 @@ int FemtoVM_execute(FemtoVM *vm) {
 
 	switch (bytecode) {
 		case 0:
-			  printf("NOOP\n");
-			  vm->pc++;
-			  break;
+			printf("NOOP\n");
+			vm->pc++;
+			break;
 		case 1:
-			  printf("PUSH\n");
-			  if (FemtoVM_push(vm)) return 1;;
-			  break;
+			printf("PUSH\n");
+			if (FemtoVM_push(vm)) return 1;;
+			break;
 		case 2:
-			  printf("POP\n");
-			  if (FemtoVM_pop(vm)) return 2;
-			  break;
+			printf("POP\n");
+			uint32_t val;
+			if (FemtoVM_pop(vm, &val)) return 2;
+			break;
+		case 3:
+			printf("LOAD\n");
+			if (FemtoVM_load(vm)) return 3;
+			break; 
+
+		case 4:
+			printf("STORE\n");
+			if (FemtoVM_store(vm)) return 4;
+			break;
 	}
 
 	return 0;
@@ -97,12 +144,16 @@ int FemtoVM_execute(FemtoVM *vm) {
 int FemtoVM_run_program(FemtoVM *vm) {
 	while (vm->pc < vm->prog_size) {
 		FemtoVM_print_stack(vm);
+		FemtoVM_print_ram(vm);
 		int ret = FemtoVM_execute(vm);
 		if (ret) return ret;
 	}
 	FemtoVM_print_stack(vm);
+	FemtoVM_print_ram(vm);
 
 	return 0;
 }
+
+int 
 
 
