@@ -91,6 +91,61 @@ int FemtoVM_store(FemtoVM *vm) {
 	return 0;
 }
 
+int FemtoVM_jmp(FemtoVM *vm) {
+	if (vm->pc + 1 >= vm->prog_size) return 1;
+
+	int32_t jmp_delta = vm->prog[vm->pc+1];
+
+	if (vm->pc + jmp_delta >= vm->prog_size) return 2;
+
+	vm->pc = vm->pc + jmp_delta;
+
+	return 0;
+}
+
+int FemtoVM_jmpz(FemtoVM *vm) {
+	if (vm->pc + 1 >= vm->prog_size) return 1;
+
+	int32_t jmp_delta = vm->prog[vm->pc+1];
+
+	int32_t val;
+	if (Stack_pop(&vm->stack, &val)) return 2;
+
+	if (vm->pc + jmp_delta >= vm->prog_size) return 3;
+
+	if (val != 0) {
+		vm->pc = vm->pc + 2;
+		return 0;
+	};
+
+	vm->pc = vm->pc + jmp_delta;
+
+	return 0;
+}
+
+int FemtoVM_add(FemtoVM *vm) {
+	uint32_t a, b;
+	if (Stack_pop(&vm->stack, &b)) return 1;
+	if (Stack_pop(&vm->stack, &a)) return 2;
+
+	if (Stack_push(&vm->stack, a + b)) return 3;
+	vm->pc++;
+
+	return 0;
+}
+
+int FemtoVM_sub(FemtoVM *vm) {
+	uint32_t a, b;
+	if (Stack_pop(&vm->stack, &b)) return 1;
+	if (Stack_pop(&vm->stack, &a)) return 2;
+
+	if (Stack_push(&vm->stack, a - b)) return 3;
+
+	vm->pc++;
+
+	return 0;
+}
+
 
 void FemtoVM_print_stack(FemtoVM *vm) {
 	printf("Stack:\n");
@@ -131,10 +186,25 @@ int FemtoVM_execute(FemtoVM *vm) {
 			printf("LOAD\n");
 			if (FemtoVM_load(vm)) return 3;
 			break; 
-
 		case 4:
 			printf("STORE\n");
 			if (FemtoVM_store(vm)) return 4;
+			break;
+		case 5:
+			printf("JMP\n");
+			if (FemtoVM_jmp(vm)) return 5;
+			break;
+		case 6:
+			printf("JMPZ\n");
+			if (FemtoVM_jmpz(vm)) return 6;
+			break;
+		case 7: 
+			printf("ADD\n");
+			if (FemtoVM_add(vm)) return 7;
+			break;
+		case 8:
+			printf("SUB\n");
+			if (FemtoVM_sub(vm)) return 7;
 			break;
 	}
 
@@ -153,7 +223,5 @@ int FemtoVM_run_program(FemtoVM *vm) {
 
 	return 0;
 }
-
-int 
 
 
