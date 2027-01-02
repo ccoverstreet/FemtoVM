@@ -1,0 +1,108 @@
+#pragma once
+
+#include <stdlib.h>
+
+#include "./stack.h"
+
+typedef struct FemtoVM FemtoVM;
+
+struct FemtoVM {
+	Stack stack;
+	size_t stack_size;
+	uint32_t *ram;
+	size_t ram_size;
+	uint32_t *prog;
+	size_t prog_size;
+		
+	size_t pc;
+};
+
+FemtoVM FemtoVM_new(size_t stack_size, size_t ram_size) {
+	Stack stack = Stack_new(stack_size);
+	uint32_t *ram = calloc(ram_size, sizeof(uint32_t));
+
+	FemtoVM vm = {
+		stack, stack_size,
+		ram, ram_size,
+		NULL, 0,
+		0
+	};
+
+	return vm;
+}
+
+int FemtoVM_delete(FemtoVM *vm) {
+	Stack_delete(&vm->stack);
+	free(vm->ram);
+	//free(vm->prog);
+
+	return 0;
+}
+
+void FemtoVM_load_program(FemtoVM *vm, uint32_t *prog, size_t prog_size) {
+	vm->prog = prog;
+	vm->prog_size = prog_size;
+}
+
+int FemtoVM_push(FemtoVM *vm) {
+	if (vm->pc >= vm->prog_size - 1) return 1;
+
+	if (Stack_push(&vm->stack, vm->prog[vm->pc+1])) return 1;
+	vm->pc = vm->pc + 2;
+
+	return 0;
+}
+
+int FemtoVM_pop(FemtoVM *vm) {
+	Stack_pop(&vm->stack);
+
+	vm->pc++;
+
+	return 0;
+}
+	
+
+void FemtoVM_print_stack(FemtoVM *vm) {
+	printf("Stack:\n");
+	for (int i = 0; i < vm->stack_size; i++) {
+		printf("%d: %x\n", i, vm->stack.stack[i]);
+	}
+}
+
+
+int FemtoVM_execute(FemtoVM *vm) {
+	uint32_t bytecode = vm->prog[vm->pc];
+	printf("\n");
+
+	printf("%d -> %x\n", vm->pc, vm->prog[vm->pc]);
+
+	switch (bytecode) {
+		case 0:
+			  printf("NOOP\n");
+			  vm->pc++;
+			  break;
+		case 1:
+			  printf("PUSH\n");
+			  if (FemtoVM_push(vm)) return 1;;
+			  break;
+		case 2:
+			  printf("POP\n");
+			  if (FemtoVM_pop(vm)) return 2;
+			  break;
+	}
+
+	return 0;
+}
+
+int FemtoVM_run_program(FemtoVM *vm) {
+	while (vm->pc < vm->prog_size) {
+		FemtoVM_print_stack(vm);
+		int ret = FemtoVM_execute(vm);
+		if (ret) return ret;
+	}
+	FemtoVM_print_stack(vm);
+
+	return 0;
+}
+
+

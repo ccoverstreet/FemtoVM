@@ -123,7 +123,7 @@ bool inst_call(VM *vm, unsigned int operand) {
 }
 
 bool inst_itof(VM *vm, unsigned int operand) {
-
+	return false;
 }
 
 bool inst_addf(VM *vm, unsigned int operand) {
